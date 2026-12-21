@@ -1,47 +1,19 @@
-# Bibhu Shrestha - Personal Portfolio Website
+# Bibhu Shrestha’s portfolio
 
-A minimal, modern, responsive, and professional personal developer portfolio website designed with a **Blue + White** color palette.
+A responsive portfolio built with HTML, CSS, and vanilla JavaScript. The homepage features a GitHub profile photo, filterable project cards, a theme toggle, and a contact form.
 
-## Features
+## Run locally
 
-- **Live GitHub Auto-Sync:** Automatically fetches and displays any new repositories, project descriptions, stars, avatar, and bio directly from the GitHub REST API without manual code editing.
-- **Clean Typography & Aesthetics:** Custom Blue (`#1d4ed8`) and White design system with subtle elevation, rounded cards, and smooth hover transitions.
-- **Real Developer Information:** Built directly around Bibhu Shrestha's GitHub profile (`@BibhuShrestha`), active repository (`practice`), location (Nepal), and LinkedIn profile.
-- **Section Highlights:**
-  - **Navbar:** Sticky header with brand logo, smooth navigation, and a mobile hamburger menu.
-  - **Hero Section:** Clear headline, professional title, concise developer bio, social/action CTA buttons, and real avatar card with focus status badge.
-  - **About Me:** Grounded overview of who Bibhu is, technical interests, current learnings, and career direction.
-  - **Skills:** Categorized skills (Languages, Frontend, Tools & Platforms, Core Concepts) displayed in clean badges without fake percentages.
-  - **Projects:** Featured public GitHub repositories with live automatic synchronization.
-  - **Education:** Degree and software engineering background.
-  - **Contact:** Quick contact links, 1-click email copy button with toast feedback, and a spam-protected client-side contact form with honeypot and velocity checks.
-  - **Footer:** Minimal footer with dynamic current year and quick links.
-- **SEO & Performance:** Full Open Graph metadata, semantic HTML5 tags, `robots.txt`, `sitemap.xml`, and an SVG favicon. Zero heavy frameworks or runtime dependencies for lightning-fast page loads.
+Open `index.html` in a browser for a quick preview. To load `profile.json`, sync public GitHub repositories, and use the hosted contact form, serve the folder over HTTP. For example, with Python 3 installed, run `python -m http.server 8000` from this folder and open `http://localhost:8000`.
 
-## File Structure
+## Update content
 
-```text
-profolio/
-├── index.html     # Semantic HTML5 page structure and accessibility markup
-├── styles.css     # Responsive Blue + White design system and media queries
-├── script.js      # Minimal vanilla JS for navigation, live GitHub sync, and form
-├── profile.json   # Single configuration file for updating bio, title, and LinkedIn details
-├── favicon.svg    # Vector brand icon
-├── robots.txt     # Search engine crawler instructions
-├── sitemap.xml    # Search engine sitemap
-└── README.md      # Documentation and deployment guide
-```
+- Edit `profile.json` to change the roles, introduction, or education. Separate roles with a middle dot and keep the matching HTML current for visitors who open the site offline.
+- Edit `index.html` to change the featured projects, skills, and contact links. The project grid adds recent public repositories from GitHub and keeps the featured cards when the API is unavailable.
+- Edit `styles.css` for the layout and color themes.
 
-## How to Run Locally
+## Deploy
 
-You can open the website directly in any browser:
-1. Double-click [index.html](file:///e:/project/profolio/index.html) to open in your default browser.
-2. Alternatively, if you use VS Code, right-click `index.html` and choose **"Open with Live Server"**.
+Publish the repository root through GitHub Pages. Open the repository’s Pages settings, choose the `main` branch and `/ (root)`, and save.
 
-## Deployment
-
-To deploy for free with **GitHub Pages**:
-1. Push this directory to a repository named `bibhushrestha.github.io` (or your preferred repo name).
-2. Go to **Settings > Pages** on GitHub.
-3. Under **Branch**, select `main` (or `master`) and folder `/ (root)`, then click **Save**.
-4. Your portfolio will be live at `https://bibhushrestha.github.io/`.
+The contact form uses FormSubmit. Activate the recipient address with FormSubmit when setting it up for the first time. The visit counter uses CountAPI and appears when a valid total is available.

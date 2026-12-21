@@ -1,25 +1,24 @@
-
 {
   "name": "Bibhu Shrestha",
-  "title": "AI/ML Learner | Developer | Problem Solver",
+  "title": "AI/ML Learner · Developer · Problem Solver",
   "location": "Nepal",
   "email": "bibhustha5@gmail.com",
   "github": "https://github.com/BibhuShrestha",
   "linkedin": "https://www.linkedin.com/in/bibhu-shrestha-b6b9b2389/",
   "status": "Focusing on AI/ML Engineering",
-  "bio": "I'm Bibhu Shrestha, a BCA 5th-semester student with a deep focus on learning AI & Machine Learning. I enjoy building practical projects and exploring technologies like Python, data structures, algorithms, web development, and data analysis. I'm passionate about learning through hands-on experience, solving real-world problems, and continuously growing toward becoming an AI/ML engineer.",
+  "bio": "I’m a BCA student in Nepal exploring AI and machine learning through hands-on work in Python, algorithms, and web development.",
   "education": [
     {
       "degree": "Bachelor of Computer Applications (BCA)",
       "institution": "NAST College (National Academy of Science & Technology), Dhangadhi, Nepal",
-      "year": "Current • 5th Semester",
-      "description": "Undergraduate program with a comprehensive curriculum covering software engineering, object-oriented programming (Java/Python), data structures, algorithms, database systems, AI/ML concepts, and web technology."
+      "year": "Current",
+      "description": "Coursework in software engineering, object-oriented programming, data structures, databases, AI/ML, and web development."
     },
     {
       "degree": "Diploma in Civil Engineering",
       "institution": "Farwest Technical College, Nepal",
       "year": "Completed",
-      "description": "Completed technical diploma training providing solid grounding in engineering principles, analytical problem-solving, structural mechanics, technical documentation, and project execution."
+      "description": "Technical training in engineering principles, structural mechanics, documentation, and project execution."
     }
   ]
 }

@@ -1,10 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2563eb" />
-      <stop offset="100%" stop-color="#1d4ed8" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#blueGrad)" />
-  <text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="-1">BS</text>
+  <rect width="64" height="64" rx="15" fill="#201945"/>
+  <path fill="#fcf9ff" fill-rule="evenodd" d="M17 13h7v16c2-3 5-5 9-5 7 0 12 6 12 14s-5 14-12 14c-4 0-7-2-9-5v4h-7V13Zm14 17c-4 0-7 3-7 8s3 8 7 8 7-3 7-8-3-8-7-8Z"/>
+  <circle cx="51" cy="47" r="4" fill="#b6a7ff"/>
 </svg>
