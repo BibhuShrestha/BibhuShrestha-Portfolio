@@ -533,7 +533,7 @@ function initDocumentDownloads(ready) {
     link.setAttribute('aria-busy', 'true');
     status.textContent = 'Preparing your ' + label + '…';
     try {
-      const { downloadPortfolioDocument } = await import('./cv.js?v=2');
+      const { downloadPortfolioDocument } = await import('./cv.js?v=3');
       await downloadPortfolioDocument(ready, documentType, link.download);
       status.textContent = '';
     } catch {

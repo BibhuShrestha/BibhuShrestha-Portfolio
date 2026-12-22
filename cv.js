@@ -154,6 +154,7 @@ function buildPdf(Pdf, data, kind) {
   }
 
   write(data.name, { size: 34, bold: true });
+  y -= 16;
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(9.5);
   pdf.setTextColor(ink);
