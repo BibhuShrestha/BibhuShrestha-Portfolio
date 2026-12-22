@@ -71,18 +71,27 @@ function readPortfolio() {
   };
 }
 
-function buildPdf(Pdf, data) {
+function summarize(value, length) {
+  if (value.length <= length) return value;
+  const preview = value.slice(0, length);
+  const boundary = preview.lastIndexOf(' ');
+  return (boundary > length / 2 ? preview.slice(0, boundary) : preview).trim() + '...';
+}
+
+function buildPdf(Pdf, data, kind) {
   const pdf = new Pdf({ format: 'a4', unit: 'pt', compress: true, putOnlyUsedFonts: true });
+  const isResume = kind === 'resume';
+  const heading = isResume ? 'RÉSUMÉ' : 'CURRICULUM VITAE';
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
   const margin = 52;
   const available = pageWidth - margin * 2;
-  const ink = '#1B1930';
-  const muted = '#514D63';
-  const accent = '#4938D0';
+  const ink = '#182430';
+  const muted = '#475761';
+  const accent = '#215A49';
   let y = 54;
 
-  pdf.setProperties({ title: data.name + ' CV', author: data.name, subject: 'Curriculum vitae' });
+  pdf.setProperties({ title: data.name + (isResume ? ' Résumé' : ' CV'), author: data.name, subject: heading });
 
   function makeSpace(height) {
     if (y + height <= pageHeight - margin) return;
@@ -90,13 +99,13 @@ function buildPdf(Pdf, data) {
     y = 54;
   }
 
-  function write(value, { size = 10.5, bold = false, color = ink, url } = {}) {
+  function write(value, { size = 10.5, bold = false, color = ink, url, width = available } = {}) {
     if (!value) return;
     pdf.setFont('helvetica', bold ? 'bold' : 'normal');
     pdf.setFontSize(size);
     pdf.setTextColor(color);
     const leading = size * 1.38;
-    for (const line of pdf.splitTextToSize(value, available)) {
+    for (const line of pdf.splitTextToSize(value, width)) {
       makeSpace(leading);
       pdf.text(line, margin, y);
       if (url) pdf.link(margin, y - size, pdf.getTextWidth(line), leading, { url });
@@ -105,17 +114,53 @@ function buildPdf(Pdf, data) {
   }
 
   function section(label) {
-    y += 13;
+    y += 8;
     makeSpace(48);
-    write(label, { size: 11, bold: true, color: accent });
-    pdf.setDrawColor('#DED9E9');
+    pdf.setDrawColor('#ABBEB6');
     pdf.setLineWidth(.55);
-    pdf.line(margin, y - 8, pageWidth - margin, y - 8);
-    y += 6;
+    pdf.line(margin, y - 5, pageWidth - margin, y - 5);
+    y += 9;
+    write(label, { size: 10.5, bold: true, color: accent });
+    y += 2;
   }
 
-  write(data.name, { size: 32, bold: true });
-  write(data.roles, { size: 12, bold: true, color: accent });
+  function education() {
+    section('EDUCATION');
+    const entries = isResume ? data.education.slice(0, 2) : data.education;
+    for (const item of entries) {
+      makeSpace(52);
+      const shortStatus = item.status && item.status.length <= 26;
+      if (shortStatus) {
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(9.5);
+        pdf.setTextColor(muted);
+        pdf.text(item.status, pageWidth - margin, y, { align: 'right' });
+      }
+      write(item.title, { size: 11, bold: true, width: shortStatus ? available - 125 : available });
+      if (!shortStatus) write(item.status, { size: 9.5, color: muted });
+      write(item.institution, { color: muted });
+      if (!isResume) write(item.description);
+      y += 6;
+    }
+  }
+
+  function projects() {
+    section(isResume ? 'SELECTED PROJECTS' : 'PROJECTS');
+    const entries = isResume ? data.projects.slice(0, 3) : data.projects;
+    for (const item of entries) {
+      makeSpace(40);
+      write(item.title, { size: 11, bold: true, color: item.url ? accent : ink, url: item.url });
+      write(isResume ? summarize(item.description, 160) : item.description);
+      y += 6;
+    }
+  }
+
+  write(data.name, { size: 30, bold: true });
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(9.5);
+  pdf.setTextColor(accent);
+  pdf.text(heading, pageWidth - margin, y, { align: 'right' });
+  write(data.roles, { size: 11.5, bold: true, color: accent, width: available - 125 });
   if (data.contacts.length) {
     let x = margin;
     pdf.setFont('helvetica', 'normal');
@@ -129,25 +174,17 @@ function buildPdf(Pdf, data) {
   }
 
   if (data.bio) {
-    section('PROFILE');
-    write(data.bio);
+    if (isResume) section('PROFILE');
+    else y += 5;
+    write(isResume ? summarize(data.bio, 220) : data.bio);
   }
 
-  section('EDUCATION');
-  for (const item of data.education) {
-    makeSpace(52);
-    write([item.title, item.status].filter(Boolean).join(' | '), { size: 11, bold: true });
-    write(item.institution, { color: muted });
-    write(item.description);
-    y += 7;
-  }
-
-  section('PROJECTS');
-  for (const item of data.projects) {
-    makeSpace(40);
-    write(item.title, { size: 11, bold: true, color: item.url ? accent : ink, url: item.url });
-    write(item.description);
-    y += 6;
+  if (isResume) {
+    projects();
+    education();
+  } else {
+    education();
+    projects();
   }
 
   section('TECHNICAL SKILLS');
@@ -158,8 +195,8 @@ function buildPdf(Pdf, data) {
   return pdf;
 }
 
-export async function downloadPortfolioCv(ready, filename) {
+export async function downloadPortfolioDocument(ready, kind, filename) {
   const [Pdf] = await Promise.all([loadPdfLibrary(), ready]);
-  const pdf = buildPdf(Pdf, readPortfolio());
+  const pdf = buildPdf(Pdf, readPortfolio(), kind);
   await pdf.save(filename, { returnPromise: true });
 }

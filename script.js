@@ -478,28 +478,72 @@ async function loadVisitCount() {
   } catch { /* Keep the last available count. */ }
 }
 
-function initCvDownload(ready) {
+function initHeroFade() {
+  const hero = byId('hero');
+  const name = byId('heroName');
+  const header = byId('header');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fadeStart = 24;
+  let fadeEnd = 180;
+  let frame = 0;
+
+  function update() {
+    frame = 0;
+    if (reducedMotion.matches) {
+      hero.style.removeProperty('--hero-identity-opacity');
+      return;
+    }
+    const progress = Math.min(1, Math.max(0, (window.scrollY - fadeStart) / (fadeEnd - fadeStart)));
+    hero.style.setProperty('--hero-identity-opacity', String(1 - progress));
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  function measure() {
+    fadeEnd = Math.max(180, name.getBoundingClientRect().bottom + window.scrollY - header.offsetHeight);
+    schedule();
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', measure, { passive: true });
+  reducedMotion.addEventListener('change', schedule);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(measure).observe(hero);
+  measure();
+}
+
+function initDocumentDownloads(ready) {
   if (!hosted) return;
-  const link = byId('downloadCv');
-  const status = byId('cvStatus');
-  link.addEventListener('click', async (event) => {
+  const documents = byId('documents');
+  const status = byId('documentStatus');
+  if (!documents || !status) return;
+  let downloading = false;
+
+  documents.addEventListener('click', async (event) => {
+    const link = event.target.closest('a[data-document-type]');
+    if (!link) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (link.hasAttribute('aria-busy')) return;
+    if (downloading) return;
 
+    downloading = true;
+    const documentType = link.dataset.documentType;
+    const label = documentType === 'resume' ? 'résumé' : 'CV';
     link.setAttribute('aria-busy', 'true');
-    status.textContent = 'Preparing your CV…';
+    status.textContent = 'Preparing your ' + label + '…';
     try {
-      const { downloadPortfolioCv } = await import('./cv.js');
-      await downloadPortfolioCv(ready, link.download);
+      const { downloadPortfolioDocument } = await import('./cv.js');
+      await downloadPortfolioDocument(ready, documentType, link.download);
       status.textContent = '';
     } catch {
       const fallback = document.createElement('a');
       fallback.href = link.href;
       fallback.download = link.download;
       fallback.click();
-      status.textContent = 'Downloaded the saved CV because the latest version could not be generated.';
+      status.textContent = 'Downloaded the saved ' + label + ' because the latest version could not be generated.';
     } finally {
+      downloading = false;
       link.removeAttribute('aria-busy');
     }
   });
@@ -508,8 +552,9 @@ function initCvDownload(ready) {
 byId('currentYear').textContent = new Date().getFullYear();
 initTheme();
 initNavigation();
+initHeroFade();
 initContact();
 initPrivacy();
 const portfolioReady = Promise.allSettled([syncGitHub(initProjects()), syncProfile()]);
-initCvDownload(portfolioReady);
+initDocumentDownloads(portfolioReady);
 loadVisitCount();
