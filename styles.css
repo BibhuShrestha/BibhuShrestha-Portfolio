@@ -214,10 +214,9 @@ img { display: block; max-width: 100%; }
 .btn-primary { background: var(--button-fill); color: var(--button-text); }
 .btn-primary:hover { background: var(--accent-hover); }
 .btn-primary:disabled { opacity: .68; cursor: wait; }
-.btn-download { background: var(--surface); border-color: var(--line); }
-.btn-download:hover { color: var(--accent); border-color: var(--accent); }
-.btn-text { padding-inline: .2rem; }
-.btn-text:hover, .text-link:hover { color: var(--accent); text-decoration-thickness: 2px; text-decoration-line: underline; text-underline-offset: 4px; }
+.btn-blue { background: light-dark(#2255ce, #84a9ff); color: light-dark(#fff, #101f42); }
+.btn-blue:hover { background: light-dark(#193fa3, #adcbff); }
+.text-link:hover { color: var(--accent); text-decoration-thickness: 2px; text-decoration-line: underline; text-underline-offset: 4px; }
 
 .section { padding-block: clamp(3.5rem, 6.4vw, 6.3rem); border-top: 1px solid var(--line); }
 .work-section, .skills-section { background: var(--band); }
@@ -330,8 +329,7 @@ img { display: block; max-width: 100%; }
 }
 .document-card h3 { font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.16; letter-spacing: -.035em; }
 .document-card p { max-width: 41ch; margin-block: .65rem 1.25rem; color: var(--muted); }
-.document-download { margin-top: auto; background: var(--document-accent); color: light-dark(#fff, #132c24); }
-.document-download:hover { background: light-dark(#143f35, #c0efde); }
+.document-download { margin-top: auto; }
 .document-download[aria-busy="true"] { cursor: progress; }
 .document-status { margin-top: .65rem; color: var(--muted); font-size: .85rem; }
 .document-status:empty { display: none; }
