@@ -86,10 +86,7 @@ function buildPdf(Pdf, data, kind) {
   const pageHeight = pdf.internal.pageSize.getHeight();
   const margin = 52;
   const available = pageWidth - margin * 2;
-  const headerInk = '#000000';
-  const ink = '#182430';
-  const muted = '#475761';
-  const accent = '#215A49';
+  const ink = '#000000';
   let y = 54;
 
   pdf.setProperties({ title: data.name + (isResume ? ' Résumé' : ' CV'), author: data.name, subject: heading });
@@ -100,11 +97,11 @@ function buildPdf(Pdf, data, kind) {
     y = 54;
   }
 
-  function write(value, { size = 10.5, bold = false, color = ink, url, width = available } = {}) {
+  function write(value, { size = 10.5, bold = false, url, width = available } = {}) {
     if (!value) return;
     pdf.setFont('helvetica', bold ? 'bold' : 'normal');
     pdf.setFontSize(size);
-    pdf.setTextColor(color);
+    pdf.setTextColor(ink);
     const leading = size * 1.38;
     for (const line of pdf.splitTextToSize(value, width)) {
       makeSpace(leading);
@@ -117,11 +114,11 @@ function buildPdf(Pdf, data, kind) {
   function section(label) {
     y += 8;
     makeSpace(48);
-    pdf.setDrawColor('#ABBEB6');
+    pdf.setDrawColor('#C7C7C7');
     pdf.setLineWidth(.55);
     pdf.line(margin, y - 5, pageWidth - margin, y - 5);
     y += 9;
-    write(label, { size: 10.5, bold: true, color: accent });
+    write(label, { size: 10.5, bold: true });
     y += 2;
   }
 
@@ -134,12 +131,12 @@ function buildPdf(Pdf, data, kind) {
       if (shortStatus) {
         pdf.setFont('helvetica', 'normal');
         pdf.setFontSize(9.5);
-        pdf.setTextColor(muted);
+        pdf.setTextColor(ink);
         pdf.text(item.status, pageWidth - margin, y, { align: 'right' });
       }
       write(item.title, { size: 11, bold: true, width: shortStatus ? available - 125 : available });
-      if (!shortStatus) write(item.status, { size: 9.5, color: muted });
-      write(item.institution, { color: muted });
+      if (!shortStatus) write(item.status, { size: 9.5 });
+      write(item.institution);
       if (!isResume) write(item.description);
       y += 6;
     }
@@ -150,23 +147,23 @@ function buildPdf(Pdf, data, kind) {
     const entries = isResume ? data.projects.slice(0, 3) : data.projects;
     for (const item of entries) {
       makeSpace(40);
-      write(item.title, { size: 11, bold: true, color: item.url ? accent : ink, url: item.url });
+      write(item.title, { size: 11, bold: true, url: item.url });
       write(isResume ? summarize(item.description, 160) : item.description);
       y += 6;
     }
   }
 
-  write(data.name, { size: 30, bold: true, color: headerInk });
+  write(data.name, { size: 34, bold: true });
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(9.5);
-  pdf.setTextColor(headerInk);
+  pdf.setTextColor(ink);
   pdf.text(heading, pageWidth - margin, y, { align: 'right' });
-  write(data.roles, { size: 11.5, bold: true, color: headerInk, width: available - 125 });
+  write(data.roles, { size: 11.5, bold: true, width: available - 125 });
   if (data.contacts.length) {
     let x = margin;
     pdf.setFont('helvetica', 'normal');
     pdf.setFontSize(10);
-    pdf.setTextColor(headerInk);
+    pdf.setTextColor(ink);
     for (const contact of data.contacts) {
       pdf.textWithLink(contact.title, x, y, { url: contact.url });
       x += pdf.getTextWidth(contact.title) + 18;
