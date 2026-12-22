@@ -67,8 +67,10 @@
       <p class="hero-bio" id="heroBio">I’m a BCA student in Nepal exploring AI and machine learning through hands-on work in Python, algorithms, and web development.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+        <a class="btn btn-download" id="downloadCv" href="Bibhu-Shrestha-CV.pdf" download="Bibhu-Shrestha-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
         <a class="btn btn-text" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
       </div>
+      <p class="cv-status" id="cvStatus" role="status"></p>
     </section>
 
     <section class="section work-section" id="projects" aria-labelledby="projectsTitle">
@@ -84,19 +86,36 @@
           <div class="project-filters" id="projectFilters" role="group" aria-label="Filter projects">
             <button type="button" data-filter="all" aria-pressed="true">All</button>
             <button type="button" data-filter="web" aria-pressed="false">Web</button>
+            <button type="button" data-filter="python" aria-pressed="false">Python</button>
           </div>
           <p class="result-count" id="projectCount" role="status"></p>
         </div>
         <div class="projects-grid" id="projectsGrid">
-          <article class="project-card project-card--featured" data-categories="web" data-repo="bibhushrestha.github.io">
+          <article class="project-card project-card--featured" data-categories="web" data-repo="bibhushrestha-portfolio">
             <div class="project-art">
               <img class="portfolio-preview" src="portfolio-preview.webp" width="1425" height="688" loading="lazy" decoding="async" alt="Screenshot of Bibhu Shrestha’s portfolio homepage">
             </div>
             <div class="project-body">
               <p class="project-kind">Web development <span class="project-stars" data-stars hidden></span></p>
-              <h3><a href="https://github.com/BibhuShrestha/bibhushrestha.github.io" target="_blank" rel="noopener noreferrer">Developer Portfolio <span aria-hidden="true">↗</span></a></h3>
+              <h3><a href="https://github.com/BibhuShrestha/BibhuShrestha-Portfolio" target="_blank" rel="noopener noreferrer">Developer Portfolio <span aria-hidden="true">↗</span></a></h3>
               <p class="project-description">This responsive site combines filterable GitHub projects, light and dark themes, and a lightweight vanilla JavaScript interface.</p>
               <ul class="tag-list" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </div>
+          </article>
+          <article class="project-card repo-card" data-categories="python" data-repo="bizflow-business-inventory-management-system">
+            <div class="project-body">
+              <p class="project-kind">Python <span class="project-stars" data-stars hidden></span></p>
+              <h3><a href="https://github.com/BibhuShrestha/BizFlow-Business-Inventory-Management-System" target="_blank" rel="noopener noreferrer">BizFlow Inventory Management <span aria-hidden="true">↗</span></a></h3>
+              <p class="project-description">A Django and FastAPI business management system for inventory, invoicing, purchase bills, and receivables and payables.</p>
+              <ul class="tag-list" aria-label="Technologies"><li>Django</li><li>FastAPI</li><li>Python</li></ul>
+            </div>
+          </article>
+          <article class="project-card repo-card" data-categories="python" data-repo="liquor-shop-rate-list-product-catalog">
+            <div class="project-body">
+              <p class="project-kind">Python <span class="project-stars" data-stars hidden></span></p>
+              <h3><a href="https://github.com/BibhuShrestha/Liquor-Shop-Rate-List-Product-Catalog" target="_blank" rel="noopener noreferrer">Liquor Shop Rate List and Product Catalog <span aria-hidden="true">↗</span></a></h3>
+              <p class="project-description">A product catalog and rate list for a liquor shop.</p>
+              <ul class="tag-list" aria-label="Technologies"><li>Python</li></ul>
             </div>
           </article>
         </div>

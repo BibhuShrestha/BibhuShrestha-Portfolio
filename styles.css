@@ -213,6 +213,11 @@ img { display: block; max-width: 100%; }
 .btn-primary { background: var(--button-fill); color: var(--button-text); }
 .btn-primary:hover { background: var(--accent-hover); }
 .btn-primary:disabled { opacity: .68; cursor: wait; }
+.btn-download { background: var(--surface); border-color: var(--line); }
+.btn-download:hover { color: var(--accent); border-color: var(--accent); }
+.btn-download[aria-busy="true"] { cursor: progress; }
+.cv-status { margin-top: .6rem; color: var(--muted); font-size: .82rem; }
+.cv-status:empty { display: none; }
 .btn-text { padding-inline: .2rem; }
 .btn-text:hover, .text-link:hover { color: var(--accent); text-decoration-thickness: 2px; text-decoration-line: underline; text-underline-offset: 4px; }
 

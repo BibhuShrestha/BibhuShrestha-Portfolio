@@ -315,11 +315,16 @@ function initProjects() {
 
     for (const repo of repos) {
       const name = typeof repo?.name === 'string' ? repo.name.trim() : '';
-      if (repo?.fork || !name) continue;
-      const key = name.toLowerCase();
-      if (key === 'practice') continue;
+      const slug = name.toLowerCase();
+      if (!name || repo.fork || repo.private || slug === 'practice') continue;
+      const key = slug === 'bibhushrestha.github.io' ? 'bibhushrestha-portfolio' : slug;
+      const description = typeof repo.description === 'string' ? repo.description.trim() : '';
       if (byName.has(key)) {
-        showStars(byName.get(key), repo.stargazers_count);
+        const card = byName.get(key);
+        showStars(card, repo.stargazers_count);
+        if (description && card.classList.contains('repo-card')) {
+          card.querySelector('.project-description').textContent = description;
+        }
         continue;
       }
 
@@ -330,7 +335,6 @@ function initProjects() {
       const primary = language.toLowerCase();
       const web = ['html', 'css', 'javascript', 'typescript', 'vue', 'svelte'].includes(primary);
       const category = web ? 'web' : primary.replace(/\s+/g, '-');
-      const description = typeof repo.description === 'string' ? repo.description.trim() : '';
       card.dataset.repo = key;
       card.dataset.categories = category;
       card.querySelector('[data-kind]').textContent = language || 'Public repository';
@@ -401,11 +405,6 @@ async function syncGitHub(addRepositories) {
 
   const key = 'portfolio_github_cache';
   const cached = savedJson(key);
-  if (Array.isArray(cached?.repos) && Date.now() - cached.timestamp < 20 * 60 * 1000) {
-    addRepositories(cached.repos);
-    applyAvatar(cached.user);
-    return;
-  }
   if (!hosted) {
     addRepositories(cached?.repos);
     return;
@@ -418,7 +417,7 @@ async function syncGitHub(addRepositories) {
   const user = profile.status === 'fulfilled' ? profile.value : cached?.user;
   const freshRepos = repositories.status === 'fulfilled' && Array.isArray(repositories.value);
   const repos = freshRepos ? repositories.value : cached?.repos;
-  if (freshRepos) storage.set(key, JSON.stringify({ timestamp: Date.now(), user, repos }));
+  if (freshRepos) storage.set(key, JSON.stringify({ user, repos }));
   addRepositories(repos);
   applyAvatar(user);
 }
@@ -426,7 +425,7 @@ async function syncGitHub(addRepositories) {
 async function syncProfile() {
   if (!hosted) return;
   try {
-    const profile = await fetchJson('profile.json');
+    const profile = await fetchJson('profile.json', { cache: 'no-cache' });
     if (typeof profile?.bio === 'string' && profile.bio.trim()) {
       byId('heroBio').textContent = profile.bio.trim();
     }
@@ -479,11 +478,38 @@ async function loadVisitCount() {
   } catch { /* Keep the last available count. */ }
 }
 
+function initCvDownload(ready) {
+  if (!hosted) return;
+  const link = byId('downloadCv');
+  const status = byId('cvStatus');
+  link.addEventListener('click', async (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.hasAttribute('aria-busy')) return;
+
+    link.setAttribute('aria-busy', 'true');
+    status.textContent = 'Preparing your CV…';
+    try {
+      const { downloadPortfolioCv } = await import('./cv.js');
+      await downloadPortfolioCv(ready, link.download);
+      status.textContent = '';
+    } catch {
+      const fallback = document.createElement('a');
+      fallback.href = link.href;
+      fallback.download = link.download;
+      fallback.click();
+      status.textContent = 'Downloaded the saved CV because the latest version could not be generated.';
+    } finally {
+      link.removeAttribute('aria-busy');
+    }
+  });
+}
+
 byId('currentYear').textContent = new Date().getFullYear();
 initTheme();
 initNavigation();
 initContact();
 initPrivacy();
-syncGitHub(initProjects());
-syncProfile();
+const portfolioReady = Promise.allSettled([syncGitHub(initProjects()), syncProfile()]);
+initCvDownload(portfolioReady);
 loadVisitCount();

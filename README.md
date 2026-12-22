@@ -10,6 +10,7 @@ Open `index.html` in a browser for a quick preview. To load `profile.json`, sync
 
 - Edit `profile.json` to change the roles, introduction, or education. Separate roles with a middle dot and keep the matching HTML current for visitors who open the site offline.
 - Edit `index.html` to change the featured projects, skills, and contact links. The project grid adds recent public repositories from GitHub and keeps the featured cards when the API is unavailable.
+- **Download CV** builds a PDF from the current page, including the profile, education, skills, and public project list. The bundled PDF is available when browser generation fails. Only public GitHub and LinkedIn links are included as contact details.
 - Edit `styles.css` for the layout and color themes.
 
 ## Deploy
