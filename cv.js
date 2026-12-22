@@ -86,6 +86,7 @@ function buildPdf(Pdf, data, kind) {
   const pageHeight = pdf.internal.pageSize.getHeight();
   const margin = 52;
   const available = pageWidth - margin * 2;
+  const headerInk = '#000000';
   const ink = '#182430';
   const muted = '#475761';
   const accent = '#215A49';
@@ -155,17 +156,17 @@ function buildPdf(Pdf, data, kind) {
     }
   }
 
-  write(data.name, { size: 30, bold: true });
+  write(data.name, { size: 30, bold: true, color: headerInk });
   pdf.setFont('helvetica', 'bold');
   pdf.setFontSize(9.5);
-  pdf.setTextColor(accent);
+  pdf.setTextColor(headerInk);
   pdf.text(heading, pageWidth - margin, y, { align: 'right' });
-  write(data.roles, { size: 11.5, bold: true, color: accent, width: available - 125 });
+  write(data.roles, { size: 11.5, bold: true, color: headerInk, width: available - 125 });
   if (data.contacts.length) {
     let x = margin;
     pdf.setFont('helvetica', 'normal');
     pdf.setFontSize(10);
-    pdf.setTextColor(accent);
+    pdf.setTextColor(headerInk);
     for (const contact of data.contacts) {
       pdf.textWithLink(contact.title, x, y, { url: contact.url });
       x += pdf.getTextWidth(contact.title) + 18;
